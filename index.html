@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Classy Animals – Datenverwaltung</title>
+    <link rel="stylesheet" href="assets/style.css" />
+  </head>
+  <body>
+    <!-- Kopfbereich mit Schalter für den Bearbeitungsmodus -->
+    <header class="kopf">
+      <div>
+        <h1>Classy Animals</h1>
+        <p>Till Death does not do us part – Datenverwaltung</p>
+      </div>
+      <label class="schalter">
+        <input type="checkbox" id="bearbeitungsmodus" />
+        <span class="regler"></span>
+        <span class="schalter-text"
+          >Bearbeitungsmodus: <strong id="modus-status">aus</strong></span
+        >
+      </label>
+    </header>
+
+    <!-- Tabellen werden von script.js geladen (api/data.php) -->
+    <main id="tabellen"></main>
+
+    <!-- Formular zum Bearbeiten und Hinzufügen -->
+    <dialog id="formular-dialog">
+      <form id="formular" autocomplete="off">
+        <h2 id="formular-titel">Eintrag bearbeiten</h2>
+        <div id="formular-felder"></div>
+        <div class="formular-aktionen">
+          <button type="button" class="btn btn-cancel" id="formular-abbrechen">
+            Abbrechen
+          </button>
+          <button type="submit" class="btn btn-save">Speichern</button>
+        </div>
+      </form>
+    </dialog>
+
+    <!-- Kurze Rückmeldung nach einer Aktion -->
+    <div id="toast" role="status" aria-live="polite"></div>
+
+    <script src="assets/script.js"></script>
+  </body>
+</html>
