@@ -21,7 +21,7 @@ function toast(text) {
  */
 async function ladeDaten() {
     try {
-        const res = await fetch('api/data.php');
+        const res = await fetch('../api/data.php');
         if (!res.ok) throw new Error('HTTP ' + res.status);
         return await res.json();
     } catch (err) {
