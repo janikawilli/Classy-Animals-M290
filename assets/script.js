@@ -216,6 +216,7 @@ formular.addEventListener('submit', async (e) => {
         tbody.appendChild(erstelleZeile(t, werte));
     } else {
        werte.forEach((w, i) => { fuelleZelle(aktuelleZeile.children[i], t.spalten[i], w); });
+       } 
     dialog.close();
 });
 
