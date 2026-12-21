@@ -4,7 +4,7 @@
 $host = 'localhost';
 $db   = 'sarah-cavalera_M290';
 $user = 'sarahcavalera';
-$pass = '';
+$pass = '861f4Ez-q';
 
 $pdo = new PDO("mysql:host=$host;dbname=$db;charset=utf8mb4", $user, $pass, [
     PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
