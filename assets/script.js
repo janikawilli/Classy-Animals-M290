@@ -35,11 +35,25 @@ async function ladeDaten() {
  * Cells are plain text. The action buttons (Bearbeiten / Löschen) only
  * show in edit mode and open the external form or delete the row.
  */
+function fuelleZelle(td, spalte, wert) {
+    td.dataset.wert = wert ?? '';
+    td.textContent = '';
+    if (spalte === 'Bild' && wert) {
+        const img = document.createElement('img');
+        img.src = wert;
+        img.alt = '';
+        img.style.maxWidth = '80px';
+        td.appendChild(img);
+    } else {
+        td.textContent = wert ?? '';
+    }
+}
+
 function erstelleZeile(t, werte) {
     const tr = document.createElement('tr');
     t.spalten.forEach((spalte, i) => {
         const td = document.createElement('td');
-        td.textContent = werte[i] ?? '';
+        fuelleZelle(td, spalte, werte[i]);
         tr.appendChild(td);
     });
 
@@ -167,7 +181,7 @@ function oeffneFormular(key, tr) {
         const inp = document.createElement('input');
         inp.type = 'text';
         inp.name = spalte;
-        inp.value = tr ? tr.children[i].textContent : '';
+       inp.value = tr ? tr.children[i].dataset.wert : '';
         inp.readOnly = !!(tr && istPk);
         label.append(span, inp);
         felderEl.appendChild(label);
@@ -201,8 +215,7 @@ formular.addEventListener('submit', async (e) => {
         const tbody = document.querySelector('[data-tabelle="' + aktuelleTabelle + '"] tbody');
         tbody.appendChild(erstelleZeile(t, werte));
     } else {
-        werte.forEach((w, i) => { aktuelleZeile.children[i].textContent = w; });
-    }
+       werte.forEach((w, i) => { fuelleZelle(aktuelleZeile.children[i], t.spalten[i], w); });
     dialog.close();
 });
 
