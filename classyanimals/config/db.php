@@ -1,6 +1,5 @@
 <?php
 // Verbindung zur Datenbank.
-// Hier die echten Zugangsdaten von Plesk eintragen.
 $host = 'localhost';
 $db   = 'sarah-cavalera_M290';
 $user = 'sarah-cavalera';
