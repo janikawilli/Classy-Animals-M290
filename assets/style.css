@@ -171,3 +171,21 @@ dialog h2 { margin: 0 0 1rem; color: var(--akzent-dunkel); }
 .btn-cancel { background: #8c8c8c; }
 .btn-edit   { background: var(--akzent); }
 td { white-space: nowrap; }
+
+/*
+ * BLOCK 8: Bild-Upload im Formular (Drag & Drop)
+ */
+.bild-upload {
+    display: grid; justify-items: center; gap: .6rem;
+    padding: 1.2rem;
+    font: inherit; font-size: .9rem; color: inherit;
+    background: var(--bg);
+    border: 2px dashed var(--akzent);
+    border-radius: 8px;
+    cursor: pointer;
+}
+.bild-upload.aktiv { background: var(--pk); border-style: solid; }
+.bild-upload:disabled { opacity: .6; cursor: wait; }
+.bild-upload img { max-width: 100%; max-height: 120px; }
+.bild-upload img[hidden] { display: none; }
+.bild-upload * { pointer-events: none; }
