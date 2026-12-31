@@ -179,16 +179,87 @@ function oeffneFormular(key, tr) {
         const span = document.createElement('span');
         span.textContent = spalte;
         const inp = document.createElement('input');
-        inp.type = 'text';
+        inp.type = spalte === 'Bild' ? 'hidden' : 'text';   // Bildpfad nicht anzeigen
         inp.name = spalte;
        inp.value = tr ? tr.children[i].dataset.wert : '';
         inp.readOnly = !!(tr && istPk);
         label.append(span, inp);
         felderEl.appendChild(label);
+        if (spalte === 'Bild') felderEl.appendChild(erstelleBildUpload(inp));
     });
 
     dialog.showModal();
 }
+
+/*
+ * BLOCK 7b: Image upload (drag & drop or click)
+ * Sends the file to api/upload.php and writes the returned path into the
+ * "Bild" field. The row itself is only changed when "Speichern" is clicked.
+ */
+const speichernBtn = formular.querySelector('.btn-save');
+
+function erstelleBildUpload(bildFeld) {
+    const zone = document.createElement('button');
+    zone.type = 'button';
+    zone.className = 'bild-upload';
+
+    const vorschau = document.createElement('img');
+    vorschau.alt = '';
+    const text = document.createElement('span');
+    text.setAttribute('aria-live', 'polite');
+    text.textContent = 'Bild hierher ziehen oder klicken';
+    zone.append(vorschau, text);
+
+    const auswahl = document.createElement('input');
+    auswahl.type = 'file';
+    auswahl.accept = 'image/jpeg,image/png,image/webp,image/gif';
+
+    function zeigeVorschau() {
+        vorschau.hidden = !bildFeld.value;
+        if (bildFeld.value) vorschau.src = bildFeld.value;
+    }
+    zeigeVorschau();
+
+    async function hochladen(datei) {
+        if (!datei || zone.disabled) return;
+        if (datei.size > 5 * 1024 * 1024) {
+            text.textContent = 'Das Bild ist grösser als 5 MB.';
+            return;
+        }
+        zone.disabled = speichernBtn.disabled = true;
+        text.textContent = 'Wird hochgeladen …';
+        try {
+            const daten = new FormData();
+            daten.append('bild', datei);
+            const res = await fetch('api/upload.php', { method: 'POST', body: daten });
+            const antwort = await res.json().catch(() => ({}));
+            if (!res.ok || !antwort.pfad) {
+                throw new Error(antwort.fehler || 'Upload fehlgeschlagen (HTTP ' + res.status + ').');
+            }
+            bildFeld.value = antwort.pfad;
+            zeigeVorschau();
+            text.textContent = 'Hochgeladen. Jetzt auf Speichern klicken.';
+        } catch (err) {
+            text.textContent = err.message;
+        } finally {
+            zone.disabled = speichernBtn.disabled = false;
+        }
+    }
+
+    zone.addEventListener('click', () => { auswahl.value = ''; auswahl.click(); });
+    auswahl.addEventListener('change', () => hochladen(auswahl.files[0]));
+    zone.addEventListener('dragover', () => zone.classList.add('aktiv'));
+    zone.addEventListener('dragleave', () => zone.classList.remove('aktiv'));
+    zone.addEventListener('drop', (e) => {
+        zone.classList.remove('aktiv');
+        hochladen(e.dataTransfer.files[0]);
+    });
+    return zone;
+}
+
+// Verhindert, dass der Browser ein daneben abgelegtes Bild öffnet
+dialog.addEventListener('dragover', (e) => e.preventDefault());
+dialog.addEventListener('drop', (e) => e.preventDefault());
 
 /*
  * BLOCK 8: Submit the form
@@ -199,7 +270,7 @@ formular.addEventListener('submit', async (e) => {
     e.preventDefault();
     const t = tabellen[aktuelleTabelle];
     const daten = {}, pk = {};
-    felderEl.querySelectorAll('input').forEach(inp => {
+    felderEl.querySelectorAll('input[name]').forEach(inp => {
         daten[inp.name] = inp.value;
         if (t.pk.includes(inp.name)) pk[inp.name] = inp.value;
     });
@@ -208,7 +279,8 @@ formular.addEventListener('submit', async (e) => {
     const ergebnis = await sendeAnBackend({
         tabelle: aktuelleTabelle, aktion: istNeu ? 'insert' : 'update', pk, daten
     });
-    if (ergebnis) toast('Gespeichert.');
+    if (!ergebnis) return;   // Fehler: Formular offen lassen
+    toast('Gespeichert.');
 
     const werte = t.spalten.map(s => daten[s]);
     if (istNeu) {
