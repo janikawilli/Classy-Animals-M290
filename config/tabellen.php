@@ -42,12 +42,12 @@ return [
     'Kunden_Bestellungen' => [
         'titel'   => 'Kunden_Bestellungen',
         'typ'     => 'Bestellposition (Kunde, Produkt, Accessoire, Aufsteller)',
-        'pk'      => ['Bestell_ID', 'Produkt_ID'],
+        'pk'      => ['Bestell_ID'],
         'auto'    => [],
               'spalten' => ['Bestell_ID', 'Kunden_ID', 'Produkt_ID', 'Accessoires_ID', 'Aufsteller_ID'],
     ],
     'v_Kunden_Bestellungen' => [
-        'titel'     => 'Bestellpositionen (Anzeige)',
+        'titel'     => 'Kunden_Bestellungen',
         'typ'       => 'Ansicht',
         'pk'        => ['Bestell_ID'],
         'auto'      => [],
