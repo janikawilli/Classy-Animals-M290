@@ -46,7 +46,7 @@ return [
         'auto'    => [],
               'spalten' => ['Bestell_ID', 'Kunden_ID', 'Produkt_ID', 'Accessoires_ID', 'Aufsteller_ID'],
     ],
-    'v_Bestellpositionen' => [
+    'v_Kunden_Bestellungen' => [
         'titel'     => 'Bestellpositionen (Anzeige)',
         'typ'       => 'Ansicht',
         'pk'        => ['Bestell_ID'],
