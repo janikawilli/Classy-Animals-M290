@@ -44,6 +44,14 @@ return [
         'typ'     => 'Bestellposition (Kunde, Produkt, Accessoire, Aufsteller)',
         'pk'      => ['Bestell_ID', 'Produkt_ID'],
         'auto'    => [],
-        'spalten' => ['Bestell_ID', 'Kunden_ID', 'Produkt_ID', 'Accessoires_ID', 'Aufsteller_ID'],
+              'spalten' => ['Bestell_ID', 'Kunden_ID', 'Produkt_ID', 'Accessoires_ID', 'Aufsteller_ID'],
+    ],
+    'v_Bestellpositionen' => [
+        'titel'     => 'Bestellpositionen (Anzeige)',
+        'typ'       => 'Ansicht',
+        'pk'        => ['Bestell_ID'],
+        'auto'      => [],
+        'nur_lesen' => true,
+        'spalten'   => ['Bestell_ID', 'Kunde', 'Produkt', 'Accessoire', 'Aufsteller'],
     ],
 ];
